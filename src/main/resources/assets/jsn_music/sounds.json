@@ -10,7 +10,7 @@
   "field.forest": {
     "sounds": [
       {
-        "name": "jsn_music:field/meadow",
+        "name": "jsn_music:field/forest",
         "stream": true
       }
     ]
@@ -18,7 +18,7 @@
   "field.cherry": {
     "sounds": [
       {
-        "name": "jsn_music:field/meadow",
+        "name": "jsn_music:field/cherry",
         "stream": true
       }
     ]
@@ -26,7 +26,7 @@
   "field.jungle": {
     "sounds": [
       {
-        "name": "jsn_music:field/meadow",
+        "name": "jsn_music:field/jungle",
         "stream": true
       }
     ]
@@ -34,7 +34,7 @@
   "field.desert": {
     "sounds": [
       {
-        "name": "jsn_music:field/meadow",
+        "name": "jsn_music:field/desert",
         "stream": true
       }
     ]
@@ -42,7 +42,7 @@
   "field.swamp": {
     "sounds": [
       {
-        "name": "jsn_music:field/meadow",
+        "name": "jsn_music:field/swamp",
         "stream": true
       }
     ]
@@ -50,7 +50,7 @@
   "field.snow": {
     "sounds": [
       {
-        "name": "jsn_music:field/meadow",
+        "name": "jsn_music:field/snow",
         "stream": true
       }
     ]
@@ -58,7 +58,7 @@
   "field.mountain": {
     "sounds": [
       {
-        "name": "jsn_music:field/meadow",
+        "name": "jsn_music:field/mountain",
         "stream": true
       }
     ]
@@ -66,7 +66,7 @@
   "field.ocean": {
     "sounds": [
       {
-        "name": "jsn_music:field/meadow",
+        "name": "jsn_music:field/ocean",
         "stream": true
       }
     ]
@@ -74,7 +74,7 @@
   "field.mushroom": {
     "sounds": [
       {
-        "name": "jsn_music:field/meadow",
+        "name": "jsn_music:field/mushroom",
         "stream": true
       }
     ]
@@ -82,7 +82,7 @@
   "field.cave": {
     "sounds": [
       {
-        "name": "jsn_music:field/meadow",
+        "name": "jsn_music:field/cave",
         "stream": true
       }
     ]
@@ -90,7 +90,7 @@
   "field.deep_dark": {
     "sounds": [
       {
-        "name": "jsn_music:field/meadow",
+        "name": "jsn_music:field/deep_dark",
         "stream": true
       }
     ]
@@ -98,7 +98,7 @@
   "field.nether": {
     "sounds": [
       {
-        "name": "jsn_music:field/meadow",
+        "name": "jsn_music:field/nether",
         "stream": true
       }
     ]
@@ -106,7 +106,7 @@
   "field.end": {
     "sounds": [
       {
-        "name": "jsn_music:field/meadow",
+        "name": "jsn_music:field/end",
         "stream": true
       }
     ]
@@ -114,7 +114,7 @@
   "title": {
     "sounds": [
       {
-        "name": "jsn_music:field/meadow",
+        "name": "jsn_music:title",
         "stream": true
       }
     ]

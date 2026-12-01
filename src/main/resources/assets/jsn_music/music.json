@@ -1,6 +1,7 @@
 {
-  "_comment": "上から順に見て、最初に当てはまったグループの曲を流す。#で始まるのはバイオームのタグ。曲のIDは jsn_music: を省略できる。replace_vanilla=true でバニラの曲は流れない。",
+  "_comment": "上から順に見て、最初に当てはまったグループの曲を流す。#で始まるのはバイオームのタグ。曲のIDは jsn_music: を省略できる。replace_vanilla=true でバニラの曲は流れない。 mute_records=true でバニラのレコードも鳴らない。",
   "replace_vanilla": true,
+  "mute_records": true,
   "default": "field.meadow",
   "menu": "title",
   "nether": "field.nether",

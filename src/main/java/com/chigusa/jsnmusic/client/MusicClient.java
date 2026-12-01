@@ -117,6 +117,14 @@ public final class MusicClient {
         else if (MusicConfig.replaceVanilla) e.setMusic(null);
     }
 
+    /** バニラのレコード（minecraft:music_disc.*）は鳴らさない。音ブロックや、ほかのMODのレコードはそのまま */
+    @SubscribeEvent
+    static void sound(net.neoforged.neoforge.client.event.sound.PlaySoundEvent e) {
+        if (!MusicConfig.muteRecords || e.getSound() == null) return;
+        ResourceLocation id = e.getSound().getLocation();
+        if (id.getNamespace().equals("minecraft") && id.getPath().startsWith("music_disc.")) e.setSound(null);
+    }
+
     @SubscribeEvent
     static void logout(ClientPlayerNetworkEvent.LoggingOut e) {
         areas = List.of();

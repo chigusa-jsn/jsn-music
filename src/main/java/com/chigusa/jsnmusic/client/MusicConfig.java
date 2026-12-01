@@ -33,13 +33,14 @@ public final class MusicConfig {
         }
     }
 
-    public static boolean replaceVanilla = true;
+    public static boolean replaceVanilla = true, muteRecords = true;
     public static String fallback = "", menu = "", nether = "", end = "";
     public static final List<Group> GROUPS = new ArrayList<>();
 
     static void load(ResourceManager rm) {
         GROUPS.clear();
         replaceVanilla = true;
+        muteRecords = true;
         fallback = menu = nether = end = "";
         ResourceLocation id = ResourceLocation.fromNamespaceAndPath(JsnMusic.MODID, "music.json");
         Optional<Resource> res = rm.getResource(id);
@@ -47,6 +48,7 @@ public final class MusicConfig {
         try (Reader r = res.get().openAsReader()) {
             JsonObject o = JsonParser.parseReader(r).getAsJsonObject();
             if (o.has("replace_vanilla")) replaceVanilla = o.get("replace_vanilla").getAsBoolean();
+            if (o.has("mute_records")) muteRecords = o.get("mute_records").getAsBoolean();
             fallback = track(o, "default");
             menu = track(o, "menu");
             nether = track(o, "nether");
