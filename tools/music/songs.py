@@ -378,6 +378,63 @@ def title():
     for b in range(28, 32): S.add(bell(tones(ch[b], 12, 24), 1.2), b, 0, gain=0.35)
     return S
 
+@song("dungeon", wet=0.32, decay=3.0)
+def dungeon():
+    S = Song(96, bars=28)
+    A = "Am Am F E Am Am Dm E".split(); B = "Dm Am E Am F Dm E E".split()
+    ch = "Am Am F E".split() + A + B + A
+    for b, c in enumerate(ch):
+        r, q = chord(c)
+        low = r - 12 if r - 12 >= 33 else r
+        for k, st in enumerate(range(0, 16, 2)):
+            iv = (0, 12, 0, 7, 0, 12, 3 if "m" in c else 4, 7)[k]
+            S.add(pluck(low + iv, S.s16 * 1.2, bright=0.3, seed=b * 8 + k), b, st, gain=0.6, pan=-0.15 if k % 2 else 0.15)
+        padbar(S, b, c, strings, bright=1400, attack=0.8, seed=b, gain=0.8)
+        S.add(timpani(low, 0.8), b, 0)
+        if b % 2 == 1: S.add(timpani(low, 0.5), b, 12)
+        if b >= 4:
+            S.add(snare(0.25, seed=b), b, 4); S.add(snare(0.25, seed=b + 7), b, 12)
+            for st in range(0, 16, 4): S.add(hat(0.4, seed=b * 4 + st), b, st + 2, pan=0.3)
+        if b in (4, 12, 20): S.add(cymbal(0.8, seed=b), b, 0)
+        if 12 <= b < 20: S.add(brass(voice(r, q, 50)[0], S.bar * 0.9, bright=0.6), b, 0, gain=0.5)
+    A_m = "A4:6 C5:2 B4:4 A4:4 | E5:8 D5:4 C5:4 | C5:6 D5:2 C5:4 A4:4 | G#4:8 B4:8 | A4:6 C5:2 E5:4 A5:4 | G5:4 F5:4 E5:8 | F5:6 E5:2 D5:4 C5:4 | B4:8 G#4:8"
+    B_m = "D5:8 F5:8 | E5:8 C5:8 | B4:6 C5:2 D5:8 | C5:16 | A4:8 C5:8 | D5:8 F5:8 | E5:4 F5:4 G#5:8 | B5:16"
+    M(S, oboe, A_m, 4, 16, "dungeon A")
+    M(S, brass, B_m, 12, 16, "dungeon B", octave=-12, gain=1.0)
+    M(S, oboe, A_m, 20, 16, "dungeon A2")
+    M(S, lambda m, d: flute(m, d, seed=m), A_m, 20, 16, "dungeon A2f", octave=12, gain=0.35, pan=0.3)
+    return S
+
+@song("boss", wet=0.22, decay=2.0)
+def boss():
+    S = Song(150, bars=40)
+    A = "Dm Bb C Am Dm Bb C A".split(); B = "Bb C Dm Dm Bb C A A".split()
+    ch = "Dm Dm Bb A".split() + A + B + A + B + "Dm Bb A Dm".split()
+    for b, c in enumerate(ch):
+        r, q = chord(c)
+        low = r - 12 if r - 12 >= 31 else r
+        for st in range(0, 16, 2):
+            S.add(saw_bass(low + (12 if st in (6, 14) else 0), S.s16 * 1.6, drive=2.5, cutoff=900), b, st, gain=0.75)
+        S.add(kick(1.0), b, 0); S.add(kick(0.8), b, 6); S.add(kick(1.0), b, 8); S.add(kick(0.6), b, 11)
+        S.add(snare(0.8, seed=b), b, 4); S.add(snare(0.8, seed=b + 50), b, 12)
+        for st in range(0, 16, 2): S.add(hat(0.7 if st % 4 else 0.4, seed=b * 8 + st), b, st, pan=0.35)
+        if b % 4 == 3:
+            for st in (12, 13, 14, 15): S.add(tom(140 - (st - 12) * 18, 10, 0.8, seed=st), b, st)
+        if b >= 4 and b < 36:
+            broken(S, b, c, pluck, [(st, (0, 2, 10, 11)[st % 4]) for st in range(16)], octave=12, gain=0.22, dur_steps=1)
+            padbar(S, b, c, choir, vowel="a", seed=b, gain=0.9)
+            S.add(brass(voice(r, q, 55)[0], S.s16 * 2), b, 0, gain=0.5); S.add(brass(voice(r, q, 55)[1], S.s16 * 2), b, 0, gain=0.45)
+        if b in (4, 12, 20, 28, 36): S.add(cymbal(1.2, seed=b), b, 0)
+    A_m = "D5:4 A4:4 D5:2 E5:2 F5:4 | F5:4 E5:4 D5:8 | E5:4 C5:4 E5:2 F5:2 G5:4 | A5:12 r:4 | D6:4 C6:2 A5:2 F5:4 D5:4 | F5:4 G5:4 A5:4 Bb5:4 | G5:4 E5:4 C5:4 E5:4 | C#5:8 E5:8"
+    B_m = "D5:8 F5:8 | E5:8 G5:8 | F5:8 A5:8 | D6:16 | Bb5:8 A5:8 | G5:8 E5:8 | E5:8 C#5:8 | A4:16"
+    for start in (4, 20):
+        M(S, brass, A_m, start, 16, "boss A", octave=-12, gain=1.2)
+        M(S, lambda m, d: flute(m, d, seed=m), A_m, start, 16, "boss Af", gain=0.4, pan=0.2)
+    for start in (12, 28):
+        M(S, lambda m, d: strings([m], d, bright=4000, attack=0.1, seed=m), B_m, start, 16, "boss B", gain=5.0)
+        M(S, brass, B_m, start, 16, "boss Bb", octave=-12, gain=0.8)
+    return S
+
 def render(name, out):
     f, wet, decay, echo = SONGS[name]
     S = f()

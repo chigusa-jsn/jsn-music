@@ -1,0 +1,88 @@
+{
+  "_comment": "曲の名前（スマホの音楽アプリに出る）。seconds は曲の長さ",
+  "field.meadow": {
+    "title": "風そよぐ草原",
+    "genre": "草原",
+    "seconds": 83.0
+  },
+  "field.forest": {
+    "title": "木漏れ日のワルツ",
+    "genre": "森",
+    "seconds": 80.1
+  },
+  "field.cherry": {
+    "title": "さくら舞う丘",
+    "genre": "桜",
+    "seconds": 92.1
+  },
+  "field.jungle": {
+    "title": "ジャングル・パレード",
+    "genre": "ジャングル",
+    "seconds": 80.1
+  },
+  "field.desert": {
+    "title": "砂の都",
+    "genre": "砂漠",
+    "seconds": 83.0
+  },
+  "field.swamp": {
+    "title": "沼のささやき",
+    "genre": "湿地",
+    "seconds": 81.0
+  },
+  "field.snow": {
+    "title": "白銀のオルゴール",
+    "genre": "雪原",
+    "seconds": 89.7
+  },
+  "field.mountain": {
+    "title": "頂へ",
+    "genre": "山",
+    "seconds": 79.4
+  },
+  "field.ocean": {
+    "title": "凪の海",
+    "genre": "海",
+    "seconds": 68.5
+  },
+  "field.mushroom": {
+    "title": "キノコのおどり",
+    "genre": "キノコ島",
+    "seconds": 63.0
+  },
+  "field.cave": {
+    "title": "しずくの洞窟",
+    "genre": "洞窟",
+    "seconds": 76.3
+  },
+  "field.deep_dark": {
+    "title": "深淵",
+    "genre": "ディープダーク",
+    "seconds": 75.0
+  },
+  "field.nether": {
+    "title": "業火の行進",
+    "genre": "ネザー",
+    "seconds": 75.0
+  },
+  "field.end": {
+    "title": "果ての星",
+    "genre": "エンド",
+    "seconds": 78.0
+  },
+  "title": {
+    "title": "はじまりの丘",
+    "genre": "タイトル",
+    "seconds": 79.8
+  },
+  "dungeon": {
+    "title": "迷宮の足音",
+    "genre": "ダンジョン",
+    "seconds": 73.0
+  },
+  "boss": {
+    "title": "決戦",
+    "genre": "ボス",
+    "seconds": 67.0
+  }
+}

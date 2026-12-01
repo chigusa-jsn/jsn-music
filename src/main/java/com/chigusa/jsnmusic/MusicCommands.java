@@ -30,7 +30,7 @@ public final class MusicCommands {
 
     /** 入力の候補に出す曲（music.json の field.* と、エリアで使っている曲） */
     public static final String[] BUILTIN = {"field.meadow", "field.forest", "field.cherry", "field.jungle", "field.desert", "field.swamp",
-            "field.snow", "field.mountain", "field.ocean", "field.mushroom", "field.cave", "field.deep_dark", "field.nether", "field.end", "title"};
+            "field.snow", "field.mountain", "field.ocean", "field.mushroom", "field.cave", "field.deep_dark", "field.nether", "field.end", "title", "dungeon", "boss"};
 
     public static String trackId(String s) {
         return s.contains(":") ? s : JsnMusic.MODID + ":" + s;

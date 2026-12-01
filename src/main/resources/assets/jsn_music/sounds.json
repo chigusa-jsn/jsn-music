@@ -118,5 +118,21 @@
         "stream": true
       }
     ]
+  },
+  "dungeon": {
+    "sounds": [
+      {
+        "name": "jsn_music:field/dungeon",
+        "stream": true
+      }
+    ]
+  },
+  "boss": {
+    "sounds": [
+      {
+        "name": "jsn_music:field/boss",
+        "stream": true
+      }
+    ]
   }
 }

@@ -35,6 +35,9 @@ public final class MusicClient {
     private static String chosen = "", pending = "";
     private static int pendingTicks;
     private static final Map<String, Music> CACHE = new HashMap<>();
+    /** いま選んでいる曲（流れはじめたら「聴いた」に記録する） */
+    private static String selected = "";
+    private static boolean titleMarked;
 
     public static void areas(List<Area> list) {
         areas = list;
@@ -78,6 +81,17 @@ public final class MusicClient {
     static void tick(ClientTickEvent.Post e) {
         LocalPlayer p = Minecraft.getInstance().player;
         if (p == null) return;
+        if (!titleMarked) {   // タイトル画面の曲は、入った時点で聴いたことにする
+            titleMarked = true;
+            Library.mark(MusicConfig.menu);
+        }
+        if (p.tickCount % 20 == 0 && !selected.isEmpty()) {
+            Music m = CACHE.get(selected + "#q");
+            if (m == null) m = CACHE.get(selected);
+            if (m != null && Minecraft.getInstance().getMusicManager().isPlayingMusic(m) && Library.mark(selected)) {
+                p.displayClientMessage(net.minecraft.network.chat.Component.literal("§d♪ 新しい曲「" + Library.info(selected)[1] + "」を聴いた！ §7（スマホの音楽に入ったよ）"), true);
+            }
+        }
         if (p.tickCount % 5 != 0) return;
         String want = fieldTrack(p);
         if (want.equals(chosen)) {
@@ -105,14 +119,17 @@ public final class MusicClient {
             return;
         }
         if (!forced.isEmpty()) {
+            selected = forced;
             e.setMusic(music(forced, true));
             return;
         }
         Area a = areaAt(p);
         if (a != null && !a.track().isEmpty()) {
+            selected = a.track();
             e.setMusic(music(a.track(), true));
             return;
         }
+        selected = chosen;
         if (!chosen.isEmpty()) e.setMusic(music(chosen, false));
         else if (MusicConfig.replaceVanilla) e.setMusic(null);
     }
@@ -129,7 +146,7 @@ public final class MusicClient {
     static void logout(ClientPlayerNetworkEvent.LoggingOut e) {
         areas = List.of();
         forced = "";
-        chosen = pending = "";
+        chosen = pending = selected = "";
     }
 
     @EventBusSubscriber(modid = JsnMusic.MODID, value = Dist.CLIENT, bus = EventBusSubscriber.Bus.MOD)

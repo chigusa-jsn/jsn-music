@@ -38,6 +38,7 @@ public final class MusicConfig {
     public static final List<Group> GROUPS = new ArrayList<>();
 
     static void load(ResourceManager rm) {
+        Library.reloadNames();
         GROUPS.clear();
         replaceVanilla = true;
         muteRecords = true;
