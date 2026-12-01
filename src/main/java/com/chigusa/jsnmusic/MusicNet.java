@@ -52,17 +52,22 @@ public final class MusicNet {
         if (e.getEntity() instanceof ServerPlayer p) send(p);
     }
 
+    /** jsn-Music を入れていない人には送らない（入れていなくてもサーバーに入れる） */
+    static boolean has(ServerPlayer p) {
+        return p.connection.hasChannel(Areas.TYPE);
+    }
+
     static void send(ServerPlayer p) {
-        PacketDistributor.sendToPlayer(p, new Areas(List.copyOf(AreaData.get(p.server).areas)));
+        if (has(p)) PacketDistributor.sendToPlayer(p, new Areas(List.copyOf(AreaData.get(p.server).areas)));
     }
 
     static void sendAll(MinecraftServer server) {
-        PacketDistributor.sendToAllPlayers(new Areas(List.copyOf(AreaData.get(server).areas)));
+        for (ServerPlayer p : server.getPlayerList().getPlayers()) send(p);
     }
 
     /** ほかのMOD（パーティーダンジョンなど）からも呼べる：曲を強制で流す。null か空で解除 */
     public static void force(ServerPlayer p, String track) {
-        PacketDistributor.sendToPlayer(p, new Force(track == null ? "" : MusicCommands.trackId(track)));
+        if (has(p)) PacketDistributor.sendToPlayer(p, new Force(track == null ? "" : MusicCommands.trackId(track)));
     }
 
     private MusicNet() {}
