@@ -1,0 +1,27 @@
+modLoader = "javafml"
+loaderVersion = "[4,)"
+license = "All Rights Reserved"
+
+[[mods]]
+modId = "jsn_music"
+version = "0.1.0"
+displayName = "jsn-Music"
+authors = "chigusa-jsn"
+description = '''
+フィールドの音楽。バニラの曲を止めて、バイオームごと・エリアごとのオリジナル曲を流す。
+エリアは /music area で登録。曲と割り当ては assets/jsn_music（リソースパックで差し替えOK）。
+'''
+
+[[dependencies.jsn_music]]
+modId = "neoforge"
+type = "required"
+versionRange = "[21.1.0,)"
+ordering = "NONE"
+side = "BOTH"
+
+[[dependencies.jsn_music]]
+modId = "minecraft"
+type = "required"
+versionRange = "[1.21.1,1.22)"
+ordering = "NONE"
+side = "BOTH"

@@ -1,0 +1,122 @@
+{
+  "field.meadow": {
+    "sounds": [
+      {
+        "name": "jsn_music:field/meadow",
+        "stream": true
+      }
+    ]
+  },
+  "field.forest": {
+    "sounds": [
+      {
+        "name": "jsn_music:field/meadow",
+        "stream": true
+      }
+    ]
+  },
+  "field.cherry": {
+    "sounds": [
+      {
+        "name": "jsn_music:field/meadow",
+        "stream": true
+      }
+    ]
+  },
+  "field.jungle": {
+    "sounds": [
+      {
+        "name": "jsn_music:field/meadow",
+        "stream": true
+      }
+    ]
+  },
+  "field.desert": {
+    "sounds": [
+      {
+        "name": "jsn_music:field/meadow",
+        "stream": true
+      }
+    ]
+  },
+  "field.swamp": {
+    "sounds": [
+      {
+        "name": "jsn_music:field/meadow",
+        "stream": true
+      }
+    ]
+  },
+  "field.snow": {
+    "sounds": [
+      {
+        "name": "jsn_music:field/meadow",
+        "stream": true
+      }
+    ]
+  },
+  "field.mountain": {
+    "sounds": [
+      {
+        "name": "jsn_music:field/meadow",
+        "stream": true
+      }
+    ]
+  },
+  "field.ocean": {
+    "sounds": [
+      {
+        "name": "jsn_music:field/meadow",
+        "stream": true
+      }
+    ]
+  },
+  "field.mushroom": {
+    "sounds": [
+      {
+        "name": "jsn_music:field/meadow",
+        "stream": true
+      }
+    ]
+  },
+  "field.cave": {
+    "sounds": [
+      {
+        "name": "jsn_music:field/meadow",
+        "stream": true
+      }
+    ]
+  },
+  "field.deep_dark": {
+    "sounds": [
+      {
+        "name": "jsn_music:field/meadow",
+        "stream": true
+      }
+    ]
+  },
+  "field.nether": {
+    "sounds": [
+      {
+        "name": "jsn_music:field/meadow",
+        "stream": true
+      }
+    ]
+  },
+  "field.end": {
+    "sounds": [
+      {
+        "name": "jsn_music:field/meadow",
+        "stream": true
+      }
+    ]
+  },
+  "title": {
+    "sounds": [
+      {
+        "name": "jsn_music:field/meadow",
+        "stream": true
+      }
+    ]
+  }
+}

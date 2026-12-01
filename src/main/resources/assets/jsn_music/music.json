@@ -1,0 +1,157 @@
+{
+  "_comment": "上から順に見て、最初に当てはまったグループの曲を流す。#で始まるのはバイオームのタグ。曲のIDは jsn_music: を省略できる。replace_vanilla=true でバニラの曲は流れない。",
+  "replace_vanilla": true,
+  "default": "field.meadow",
+  "menu": "title",
+  "nether": "field.nether",
+  "end": "field.end",
+  "groups": [
+    {
+      "track": "field.deep_dark",
+      "biomes": [
+        "minecraft:deep_dark"
+      ]
+    },
+    {
+      "track": "field.cave",
+      "biomes": [
+        "minecraft:lush_caves",
+        "minecraft:dripstone_caves",
+        "#c:is_cave",
+        "#c:is_underground"
+      ]
+    },
+    {
+      "track": "field.mushroom",
+      "biomes": [
+        "minecraft:mushroom_fields",
+        "#c:is_mushroom"
+      ]
+    },
+    {
+      "track": "field.cherry",
+      "biomes": [
+        "minecraft:cherry_grove"
+      ]
+    },
+    {
+      "track": "field.swamp",
+      "biomes": [
+        "minecraft:swamp",
+        "minecraft:mangrove_swamp",
+        "#c:is_swamp"
+      ]
+    },
+    {
+      "track": "field.jungle",
+      "biomes": [
+        "minecraft:jungle",
+        "minecraft:sparse_jungle",
+        "minecraft:bamboo_jungle",
+        "#minecraft:is_jungle"
+      ]
+    },
+    {
+      "track": "field.desert",
+      "biomes": [
+        "minecraft:desert",
+        "minecraft:badlands",
+        "minecraft:eroded_badlands",
+        "minecraft:wooded_badlands",
+        "minecraft:savanna",
+        "minecraft:savanna_plateau",
+        "minecraft:windswept_savanna",
+        "#minecraft:is_badlands",
+        "#minecraft:is_savanna",
+        "#c:is_desert"
+      ]
+    },
+    {
+      "track": "field.mountain",
+      "biomes": [
+        "minecraft:jagged_peaks",
+        "minecraft:stony_peaks",
+        "minecraft:windswept_hills",
+        "minecraft:windswept_gravelly_hills",
+        "minecraft:windswept_forest",
+        "minecraft:stony_shore"
+      ]
+    },
+    {
+      "track": "field.snow",
+      "biomes": [
+        "minecraft:snowy_plains",
+        "minecraft:ice_spikes",
+        "minecraft:snowy_taiga",
+        "minecraft:snowy_beach",
+        "minecraft:frozen_river",
+        "minecraft:grove",
+        "minecraft:snowy_slopes",
+        "minecraft:frozen_peaks",
+        "minecraft:frozen_ocean",
+        "minecraft:deep_frozen_ocean",
+        "#c:is_snowy",
+        "#c:is_icy"
+      ]
+    },
+    {
+      "track": "field.mountain",
+      "biomes": [
+        "#minecraft:is_mountain",
+        "#minecraft:is_hill"
+      ]
+    },
+    {
+      "track": "field.ocean",
+      "biomes": [
+        "minecraft:ocean",
+        "minecraft:deep_ocean",
+        "minecraft:warm_ocean",
+        "minecraft:lukewarm_ocean",
+        "minecraft:deep_lukewarm_ocean",
+        "minecraft:cold_ocean",
+        "minecraft:deep_cold_ocean",
+        "minecraft:river",
+        "minecraft:beach",
+        "#minecraft:is_ocean",
+        "#minecraft:is_river",
+        "#minecraft:is_beach"
+      ]
+    },
+    {
+      "track": "field.forest",
+      "biomes": [
+        "minecraft:forest",
+        "minecraft:flower_forest",
+        "minecraft:birch_forest",
+        "minecraft:dark_forest",
+        "minecraft:old_growth_birch_forest",
+        "minecraft:old_growth_pine_taiga",
+        "minecraft:old_growth_spruce_taiga",
+        "minecraft:taiga",
+        "#minecraft:is_forest",
+        "#minecraft:is_taiga"
+      ]
+    },
+    {
+      "track": "field.meadow",
+      "biomes": [
+        "minecraft:plains",
+        "minecraft:sunflower_plains",
+        "minecraft:meadow"
+      ]
+    },
+    {
+      "track": "field.nether",
+      "biomes": [
+        "#minecraft:is_nether"
+      ]
+    },
+    {
+      "track": "field.end",
+      "biomes": [
+        "#minecraft:is_end"
+      ]
+    }
+  ]
+}
