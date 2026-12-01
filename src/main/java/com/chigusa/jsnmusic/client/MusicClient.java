@@ -38,6 +38,18 @@ public final class MusicClient {
     /** いま選んでいる曲（流れはじめたら「聴いた」に記録する） */
     private static String selected = "";
     private static boolean titleMarked;
+    /** ほかのMOD（ボスMODなど）が鳴らしているBGM。鳴っているあいだは、こちらの曲は流さない */
+    private static net.minecraft.client.resources.sounds.SoundInstance external;
+    private static int externalTicks;
+    private static final java.util.Set<String> OURS = java.util.Set.of("minecraft", JsnMusic.MODID, "jsn_phone");
+
+    /** ほかのMODのBGMが鳴っているか */
+    public static boolean externalPlaying() {
+        if (external == null) return false;
+        if (externalTicks < 40 || Minecraft.getInstance().getSoundManager().isActive(external)) return true;
+        external = null;
+        return false;
+    }
 
     public static void areas(List<Area> list) {
         areas = list;
@@ -85,6 +97,7 @@ public final class MusicClient {
             titleMarked = true;
             Library.mark(MusicConfig.menu);
         }
+        if (external != null) externalTicks++;
         if (p.tickCount % 20 == 0 && !selected.isEmpty()) {
             Music m = CACHE.get(selected + "#q");
             if (m == null) m = CACHE.get(selected);
@@ -114,8 +127,17 @@ public final class MusicClient {
         Music orig = e.getOriginalMusic();
         if (orig == Musics.CREDITS) return;   // エンドのスタッフロールはそのまま
         LocalPlayer p = Minecraft.getInstance().player;
+        if (externalPlaying()) {   // ボスMODなどのBGMに、かぶせない
+            e.setMusic(null);
+            return;
+        }
         if (p == null) {
             if (!MusicConfig.menu.isEmpty()) e.setMusic(music(MusicConfig.menu, true));
+            return;
+        }
+        if (forced.endsWith(":none")) {   // 強制で「無音」
+            selected = "";
+            e.setMusic(null);
             return;
         }
         if (!forced.isEmpty()) {
@@ -137,8 +159,24 @@ public final class MusicClient {
     /** バニラのレコード（minecraft:music_disc.*）は鳴らさない。音ブロックや、ほかのMODのレコードはそのまま */
     @SubscribeEvent
     static void sound(net.neoforged.neoforge.client.event.sound.PlaySoundEvent e) {
-        if (!MusicConfig.muteRecords || e.getSound() == null) return;
+        if (e.getSound() == null) return;
         ResourceLocation id = e.getSound().getLocation();
+        var src = e.getSound().getSource();
+        // ほかのMODの BGM（音楽・レコードの音量で鳴るもの）が始まったら、こちらの曲は止めて譲る
+        boolean near = true;
+        if (src == net.minecraft.sounds.SoundSource.RECORDS) {   // レコードは近くで鳴っているときだけ（遠くのジュークボックスは気にしない）
+            var si = e.getSound();
+            LocalPlayer pl = Minecraft.getInstance().player;
+            near = si.isRelative() || si.getAttenuation() == net.minecraft.client.resources.sounds.SoundInstance.Attenuation.NONE
+                    || (pl != null && pl.distanceToSqr(si.getX(), si.getY(), si.getZ()) < 24 * 24);
+        }
+        if (near && (src == net.minecraft.sounds.SoundSource.MUSIC || src == net.minecraft.sounds.SoundSource.RECORDS) && !OURS.contains(id.getNamespace())) {
+            external = e.getSound();
+            externalTicks = 0;
+            Minecraft.getInstance().getMusicManager().stopPlaying();
+            return;
+        }
+        if (!MusicConfig.muteRecords) return;
         if (id.getNamespace().equals("minecraft") && id.getPath().startsWith("music_disc.")) e.setSound(null);
     }
 
@@ -147,6 +185,7 @@ public final class MusicClient {
         areas = List.of();
         forced = "";
         chosen = pending = selected = "";
+        external = null;
     }
 
     @EventBusSubscriber(modid = JsnMusic.MODID, value = Dist.CLIENT, bus = EventBusSubscriber.Bus.MOD)
